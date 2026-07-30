@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "approval-loop"
+version = "0.1.0"
+description = "The missing layer between 'an LLM suggested something' and 'the system changed': typed action proposals, a human approval queue, registered inverses, and agent honesty auditing."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Cemre Akkaya" }]
+requires-python = ">=3.11"
+dependencies = []
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries",
+]
+
+[project.urls]
+Homepage = "https://github.com/cemre-akkaya/approval-loop"
+
+[project.optional-dependencies]
+redis = ["redis>=5"]
+dev = ["pytest>=8", "hypothesis>=6", "ruff>=0.4"]
+
+[project.scripts]
+approval-loop = "approval_loop.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["approval_loop*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
